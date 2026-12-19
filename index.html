@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0e12">
+<meta name="description" content="Stop the Bleed para leigos — controle de hemorragia: Alertar, Sangramento, Comprimir. Instrutor Almeida.">
+<title>Stop the Bleed para Leigos — Instrutor Almeida</title>
+<link rel="icon" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0c0e12;--panel:#13161c;--card:#191d24;--card2:#222730;--border:#2b313c;--border2:#3e4756;--accent:#d4b46a;--gold:#e3ca8b;--danger:#e05a5a;--dangerbg:rgba(224,90,90,.14);--ok:#38b778;--okbg:rgba(56,183,120,.13);--warn:#d89b3c;--warnbg:rgba(216,155,60,.13);--text:#eceff4;--muted:#a6b0bf;--radius:14px;--shadow:0 12px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,sans-serif;background:repeating-linear-gradient(-45deg,rgba(212,180,106,.015) 0 12px,transparent 12px 24px),radial-gradient(circle at top,#1b202a 0%,var(--bg) 64%);color:var(--text);line-height:1.6;min-height:100vh;padding-bottom:40px}
+.container{max-width:980px;margin:0 auto;padding:18px 16px 48px}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Splash */
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at center,#1b202a 0%,#0c0e12 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .35s ease}
+.splash.hide{opacity:0;pointer-events:none}
+.splash img{width:min(62vw,300px);height:auto;animation:in .7s ease both}
+@keyframes in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.splash h1{color:var(--gold);font-size:clamp(1.5rem,5vw,2.2rem);letter-spacing:-.01em}
+.splash p{color:var(--muted);max-width:520px}
+.splash-btn{background:var(--accent);color:#141414;border:0;border-radius:12px;padding:15px 34px;font-size:1.05rem;font-weight:850;box-shadow:var(--shadow)}
+.splash-btn:active{background:var(--gold)}
+/* Header */
+header{background:linear-gradient(135deg,#171b22,#101318);border:1px solid var(--border2);border-top:4px solid var(--accent);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+header h1{color:var(--gold);font-size:clamp(1.35rem,3vw,2rem);font-weight:850}
+.author{display:inline-flex;gap:8px;align-items:center;background:rgba(212,180,106,.1);border:1px solid rgba(212,180,106,.35);color:var(--gold);font-weight:750;padding:5px 12px;border-radius:8px;margin:8px 0;font-size:.9rem}
+.sub{color:var(--muted)}
+.alert192{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--dangerbg);border:1px solid var(--danger);border-radius:12px;padding:12px 14px;margin-top:14px}
+.alert192 strong{color:#ffb3b3}
+.call-btn{background:var(--danger);color:#fff;text-decoration:none;font-weight:850;padding:11px 18px;border-radius:10px}
+.offline{display:flex;gap:8px;align-items:center;background:var(--okbg);border:1px solid rgba(56,183,120,.35);border-radius:10px;padding:8px 12px;margin-top:12px;font-size:.85rem;color:#8ee8bc}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+/* Tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#101318;border:1px solid var(--border2);border-radius:12px;padding:6px;margin-bottom:16px;position:sticky;top:10px;z-index:20}
+.tab-btn{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:9px;padding:13px;font-weight:850;font-size:1rem}
+.tab-btn.active{background:linear-gradient(180deg,#27303f,#1c2330);color:var(--gold);border-color:var(--accent)}
+.view{display:none}.view.active{display:block}
+/* Search */
+.searchbar{display:flex;gap:8px;margin-bottom:16px}
+.searchbar input{flex:1;background:#0e1015;border:1px solid var(--border2);border-radius:10px;color:var(--text);padding:13px 14px;cursor:text}
+.searchbar button,.btn{background:var(--card2);border:1px solid var(--border2);color:var(--text);border-radius:10px;padding:11px 16px;font-weight:750}
+.btn.primary{background:var(--accent);color:#141414;border-color:var(--accent)}
+.btn.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+#search-msg{color:var(--muted);font-size:.9rem;margin:-6px 0 14px;display:none}
+/* Cards */
+.card{background:linear-gradient(180deg,var(--card),var(--panel));border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.card h2{color:var(--gold);font-size:1.25rem;margin-bottom:8px}
+.card h3{color:var(--gold);margin:14px 0 6px}
+.card p{margin-bottom:10px}
+.card ul,.card ol{margin:0 0 10px 22px}
+.card li{margin-bottom:6px}
+.tag{display:inline-block;background:rgba(212,180,106,.12);border:1px solid var(--accent);color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.callout{border-radius:10px;padding:12px 14px;margin:12px 0;border:1px solid}
+.callout.danger{background:var(--dangerbg);border-color:var(--danger)}
+.callout.warn{background:var(--warnbg);border-color:var(--warn)}
+.callout.ok{background:var(--okbg);border-color:var(--ok)}
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.abc-item{background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:16px;text-align:center}
+.abc-letter{font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1}
+.abc-item strong{display:block;font-size:1.1rem;margin:6px 0}
+.steps{counter-reset:step;list-style:none;margin-left:0!important}
+.steps li{counter-increment:step;position:relative;padding:10px 0 10px 52px;border-bottom:1px solid var(--border)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(step);position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#141414;font-weight:900;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mini{background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:16px}
+.mini h3{margin-top:0}
+details{background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;color:var(--gold)}
+details p{margin-top:8px}
+
+/* Imagens educacionais */
+.edu-fig{margin:14px 0;background:#fff;border:1px solid var(--border2);border-radius:12px;overflow:hidden}
+.edu-fig img{display:block;width:100%;height:auto}
+.edu-fig figcaption{background:var(--card2);color:var(--muted);font-size:.88rem;line-height:1.45;padding:10px 12px}
+.edu-fig figcaption strong{color:var(--gold)}
+.edu-fig .credit{display:block;font-size:.75rem;opacity:.8;margin-top:3px}
+.body-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.body-grid .edu-fig{margin:0}
+.body-grid .edu-fig img{height:280px;object-fit:contain;background:#fff;padding:6px}
+@media(max-width:640px){.body-grid{grid-template-columns:repeat(3,1fr);gap:6px}.body-grid .edu-fig img{height:190px;padding:3px}.body-grid figcaption{font-size:.76rem;padding:8px}}
+/* Quiz */
+.quiz-q{font-weight:800;font-size:1.05rem;margin-bottom:12px}
+.quiz-opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--border2);color:var(--text);border-radius:10px;padding:13px 14px;margin-bottom:9px}
+.quiz-opt.correct{border-color:var(--ok);background:var(--okbg)}
+.quiz-opt.wrong{border-color:var(--danger);background:var(--dangerbg)}
+.quiz-feedback{border-radius:10px;padding:12px 14px;margin:10px 0;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:var(--okbg);border:1px solid var(--ok)}
+.quiz-feedback.no{background:var(--warnbg);border:1px solid var(--warn)}
+.progress{height:10px;background:#0e1015;border:1px solid var(--border2);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.progress>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+/* Operacional */
+.flow-step{display:none}
+.flow-step.active{display:block}
+.flow-big{font-size:1.3rem;font-weight:850;color:var(--gold);margin-bottom:8px}
+.flow-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.flow-actions .btn{flex:1;min-width:140px;padding:15px}
+.check-item{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+.check-item input{width:24px;height:24px;accent-color:var(--accent);flex:none;margin-top:2px}
+.check-item.done{border-color:var(--ok);background:var(--okbg)}
+.timer-display{font-size:clamp(2.6rem,12vw,4.2rem);font-weight:900;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1;margin:10px 0}
+.timer-label{text-align:center;color:var(--muted)}
+.tq-time{font-size:1.6rem;font-weight:900;color:#ffb3b3;text-align:center;margin:8px 0}
+.local-btn{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--border2);color:var(--text);border-radius:12px;padding:16px;margin-bottom:10px;font-weight:800}
+.local-btn.active{border-color:var(--accent);color:var(--gold)}
+footer{color:var(--muted);font-size:.9rem;text-align:center;padding:10px}
+footer a{color:var(--gold)}
+.hidden-by-search{display:none!important}
+@media print{.splash,.tabs,.searchbar,.flow-actions,.no-print{display:none!important}.view{display:block!important}body{background:#fff;color:#000}.card,header{box-shadow:none;border-color:#999;background:#fff}.card h2,.card h3,header h1{color:#000}}
+</style>
+</head>
+<body>
+
+<div id="splash" class="splash" role="dialog" aria-modal="true" aria-label="Tela inicial — Stop the Bleed para Leigos">
+  <img src="icon-512.png" alt="Brasão Instrutor Almeida">
+  <h1>Stop the Bleed para Leigos</h1>
+  <p>Alertar &bull; Sangramento &bull; Comprimir<br>Controle de hemorragia para qualquer pessoa.</p>
+  <button type="button" id="splash-btn" class="splash-btn">Iniciar navegação</button>
+</div>
+
+<div class="container">
+<header>
+  <h1>Stop the Bleed para Leigos</h1>
+  <div class="author">Instrutor Almeida</div>
+  <p class="sub">Guia educacional e de consulta rápida para reconhecer e controlar sangramento grave até a ajuda chegar.</p>
+  <div class="alert192">
+    <span><strong>Emergência?</strong> Ligue <strong>192</strong> (SAMU) ou <strong>193</strong> (Bombeiros).</span>
+    <a class="call-btn" href="tel:192">Ligar 192</a>
+  </div>
+  <div class="offline"><span class="dot"></span><span id="offline-txt">Funciona no celular e pode ser adicionado à tela inicial como aplicativo.</span></div>
+</header>
+
+<nav class="tabs" aria-label="Modos do guia">
+  <button type="button" class="tab-btn active" data-view="educacional">📚 Educacional</button>
+  <button type="button" class="tab-btn" data-view="operacional">🚨 Operacional</button>
+</nav>
+
+<div class="searchbar">
+  <input type="text" id="search" placeholder="Buscar: torniquete, criança, pressão, axila..." aria-label="Buscar no guia">
+  <button type="button" id="search-clear">Limpar</button>
+</div>
+<p id="search-msg"></p>
+
+<!-- ================= EDUCACIONAL ================= -->
+<main id="view-educacional" class="view active">
+
+<section class="card searchable" data-keywords="hemorragia sangramento mata morte evitavel trauma tempo">
+  <span class="tag">Por que aprender</span>
+  <h2>Sangramento grave não espera</h2>
+  <p>A hemorragia é a principal causa de morte evitável depois de um trauma. Uma pessoa pode perder sangue suficiente para morrer em poucos minutos — muitas vezes antes de a ambulância chegar.</p>
+  <p>A boa notícia: <strong>qualquer pessoa pode ajudar</strong>, mesmo sem formação em saúde. Você só precisa guardar três letras:</p>
+  <div class="abc">
+    <div class="abc-item"><div class="abc-letter">A</div><strong>Alertar</strong>Ligar 192 e dizer onde você está.</div>
+    <div class="abc-item"><div class="abc-letter">B</div><strong>Sangramento</strong>Encontrar de onde o sangue está saindo.</div>
+    <div class="abc-item"><div class="abc-letter">C</div><strong>Comprimir</strong>Apertar forte até a ajuda chegar.</div>
+  </div>
+  <div class="callout ok"><strong>Guarde isto:</strong> Alertar, achar o Sangramento e Comprimir. É isso que salva.</div>
+</section>
+
+<section class="card searchable" data-keywords="seguranca pessoal cena perigo luvas sangue protecao">
+  <span class="tag">Antes de tudo</span>
+  <h2>Sua segurança é a primeira prioridade</h2>
+  <p>Se você se machucar, não poderá ajudar ninguém. Só ajude quando for seguro.</p>
+  <ul>
+    <li>Observe o local: trânsito, fogo, fios, violência, estruturas caindo.</li>
+    <li>Se a situação ficar insegura: pare, vá para um lugar seguro e, se puder, leve a vítima com você.</li>
+    <li>Se tiver luvas, coloque. Se não tiver, use um pano ou saco plástico como barreira.</li>
+    <li>Se sujar de sangue, lave bem a parte do corpo que tocou e avise um profissional de saúde depois.</li>
+  </ul>
+</section>
+
+<section class="card searchable" data-keywords="abc alertar 192 ligacao localizacao operador">
+  <span class="tag">Passo A</span>
+  <h2>A — Alertar</h2>
+  <ol class="steps">
+    <li>Ligue <strong>192</strong> (SAMU) ou peça para alguém ligar enquanto você ajuda.</li>
+    <li>Diga <strong>onde você está</strong>: rua, número, ponto de referência.</li>
+    <li>Conte o que aconteceu e quantas pessoas estão feridas.</li>
+    <li><strong>Não desligue</strong> até o operador mandar. Siga as orientações dele.</li>
+  </ol>
+  <figure class="edu-fig"><img src="img/ambulancia-ajuda-chegando.webp" alt="Ambulância a caminho do atendimento" loading="lazy" decoding="async"><figcaption><strong>Observe:</strong> a ajuda especializada está a caminho — seu papel é alertar cedo e controlar o sangramento até ela chegar.<span class="credit">Imagem do material educacional Stop the Bleed v2.0, adaptada para este guia.</span></figcaption></figure>
+  <div class="callout warn">Sozinho? Coloque o celular no viva-voz e comece a comprimir enquanto fala.</div>
+</section>
+
+<section class="card searchable" data-keywords="reconhecer sangramento grave jorrando poca roupa escondido multiplos">
+  <span class="tag">Passo B</span>
+  <h2>B — Encontrar o sangramento</h2>
+  <p>Procure a fonte do sangue. Sinais de sangramento grave, que põe a vida em risco:</p>
+  <ul>
+    <li>Sangue <strong>jorrando</strong> ou saindo em jatos;</li>
+    <li>Sangue saindo <strong>sem parar</strong>, em grande quantidade;</li>
+    <li><strong>Poça de sangue</strong> se formando no chão;</li>
+    <li>Roupa encharcada de sangue;</li>
+    <li>Parte do corpo amputada ou quase.</li>
+  </ul>
+  <p>Pode haver <strong>mais de um local</strong> sangrando, e a roupa pode esconder o sangramento. Se precisar, exponha a área para enxergar de onde o sangue vem.</p>
+  <h3>Onde o sangramento pode estar</h3>
+  <div class="body-grid">
+    <figure class="edu-fig"><img src="img/locais-bracos-pernas.webp" alt="Esquema do corpo com braços e pernas destacados em azul" loading="lazy" decoding="async"><figcaption><strong>Azul — braços e pernas:</strong> pressão, preenchimento e torniquete.<span class="credit">Material educacional Stop the Bleed v2.0.</span></figcaption></figure>
+    <figure class="edu-fig"><img src="img/locais-pescoco-axilas-virilha.webp" alt="Esquema do corpo com pescoço, axilas e virilha destacados em verde" loading="lazy" decoding="async"><figcaption><strong>Verde — pescoço, axilas e virilha:</strong> sem torniquete; pressão e preenchimento.<span class="credit">Material educacional Stop the Bleed v2.0.</span></figcaption></figure>
+    <figure class="edu-fig"><img src="img/locais-tronco.webp" alt="Esquema do corpo com o tronco destacado em vermelho" loading="lazy" decoding="async"><figcaption><strong>Vermelho — tronco:</strong> pressão direta e ajuda especializada rápida.<span class="credit">Material educacional Stop the Bleed v2.0.</span></figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="mini"><h3>Braços e pernas</h3><p>Pressão, preenchimento e torniquete funcionam aqui.</p></div>
+    <div class="mini"><h3>Pescoço, axilas e virilha</h3><p>Não dá para usar torniquete. É pressão forte e preenchimento.</p></div>
+    <div class="mini"><h3>Tronco (peito e barriga)</h3><p>Pressão direta sobre o local e ajuda especializada o quanto antes.</p></div>
+  </div>
+</section>
+
+<section class="card searchable" data-keywords="pressao direta comprimir pano gaze maos nao soltar">
+  <span class="tag">Passo C</span>
+  <h2>C — Comprimir: pressão direta</h2>
+  <ol class="steps">
+    <li>Coloque gaze ou um pano limpo <strong>direto sobre o local</strong> do sangramento.</li>
+    <li>Aperte <strong>forte, com as duas mãos</strong>, usando o peso do corpo.</li>
+    <li><strong>Não solte para olhar</strong> se parou. Soltar desfaz o coágulo que está se formando.</li>
+    <li>Se o pano encharcar, coloque outro por cima e continue apertando. Não retire o primeiro.</li>
+    <li>Mantenha a pressão <strong>até a ajuda chegar</strong> e assumir.</li>
+  </ol>
+  <figure class="edu-fig"><img src="img/modelo-treinamento-pressao.webp" alt="Modelo de treinamento com ponto marcado para prática de compressão" loading="lazy" decoding="async"><figcaption><strong>Observe:</strong> no modelo de treinamento, o ponto marcado é onde as mãos devem comprimir — direto sobre a fonte do sangramento, com força e sem soltar.<span class="credit">Imagem do material educacional Stop the Bleed v2.0, adaptada para este guia.</span></figcaption></figure>
+  <div class="callout danger"><strong>Erro comum:</strong> apertar fraquinho ou ficar levantando o pano para conferir. Pressão que salva é pressão forte e contínua.</div>
+</section>
+
+<section class="card searchable" data-keywords="preenchimento empaquetamento ferida profunda gaze axila virilha pescoco juncao">
+  <span class="tag">Passo C</span>
+  <h2>C — Comprimir: preenchimento da ferida</h2>
+  <p>Em ferida grande e profunda, apertar só por cima não basta: o sangue continua saindo por dentro. É preciso <strong>preencher</strong> a ferida.</p>
+  <figure class="edu-fig"><img src="img/preenchimento-certo-errado.webp" alt="Esquema comparando preenchimento correto e incorreto de ferida profunda" loading="lazy" decoding="async"><figcaption><strong>Observe:</strong> em cima, o certo — empurrar a gaze fundo, até a fonte do sangramento. Embaixo, o errado — só cobrir por cima não para o sangue por dentro.<span class="credit">Imagem do material educacional Stop the Bleed v2.0, adaptada para este guia.</span></figcaption></figure>
+  <ol class="steps">
+    <li>Com gaze ou pano limpo, <strong>empurre o material para dentro da ferida</strong>, bem fundo, até o ponto de onde o sangue vem.</li>
+    <li>Continue colocando material até preencher toda a cavidade, bem apertado.</li>
+    <li>Depois, <strong>pressione forte por cima</strong> com as duas mãos.</li>
+    <li>Mantenha até a ajuda chegar. Não retire o preenchimento.</li>
+  </ol>
+  <p>Isso é especialmente importante em <strong>axila, virilha e pescoço</strong>, onde o torniquete não pode ser usado. Vai doer na vítima — mas é o que para o sangramento.</p>
+</section>
+
+<section class="card searchable" data-keywords="torniquete garrote braco perna apertar horario nao retirar segundo dor roupa">
+  <span class="tag">Passo C</span>
+  <h2>C — Comprimir: torniquete</h2>
+  <p>Para sangramento grave em <strong>braço ou perna</strong> que não para com pressão, ou quando você não consegue manter a pressão.</p>
+  <figure class="edu-fig"><img src="img/torniquete-modelo.webp" alt="Torniquete de fábrica com faixa, fivela e bastão de aperto" loading="lazy" decoding="async"><figcaption><strong>Observe:</strong> reconheça as partes — faixa larga, fivela e bastão de giro. É esse bastão que você gira até o sangramento parar; a faixa cinza é onde se anota o horário.<span class="credit">Imagem do material educacional Stop the Bleed v2.0, adaptada para este guia.</span></figcaption></figure>
+  <ol class="steps">
+    <li>Coloque o torniquete <strong>5 a 7 cm acima da ferida</strong> (mais ou menos um palmo curto).</li>
+    <li><strong>Nunca sobre o cotovelo ou o joelho.</strong> Se a ferida for perto da articulação, coloque acima dela.</li>
+    <li>Pode colocar <strong>sobre a roupa</strong> e pode aplicar em você mesmo.</li>
+    <li>Aperte/gire até o <strong>sangramento parar</strong>. Torniquete frouxo não funciona e pode piorar.</li>
+    <li>Se ainda sangrar, coloque um <strong>segundo torniquete logo acima</strong> do primeiro.</li>
+    <li><strong>Anote o horário</strong> em que colocou e avise a equipe de resgate.</li>
+    <li><strong>Nunca retire nem afrouxe</strong> o torniquete. Só a equipe de saúde faz isso.</li>
+  </ol>
+  <div class="callout warn"><strong>Torniquete dói, e dói muito.</strong> Isso é esperado e não é motivo para afrouxar. Dor passa; hemorragia mata.</div>
+</section>
+
+<section class="card searchable" data-keywords="criancas bebe infantil torniquete pressao">
+  <span class="tag">Crianças</span>
+  <h2>E em crianças?</h2>
+  <ul>
+    <li>Na maioria das crianças, o <strong>mesmo torniquete de adulto</strong> pode ser usado em braço ou perna.</li>
+    <li>Em bebês e crianças muito pequenas, se o torniquete for grande demais, a <strong>pressão direta forte</strong> resolve praticamente todos os casos.</li>
+    <li>Ferida grande e profunda em criança também pode ser <strong>preenchida</strong>, como no adulto.</li>
+    <li>Criança tem menos sangue no corpo: <strong>aja rápido</strong> e ligue 192 de imediato.</li>
+  </ul>
+</section>
+
+<section class="card searchable" data-keywords="mitos faq perguntas objeto encravado improvisado amputacao dor afrouxar">
+  <span class="tag">Mitos e perguntas</span>
+  <h2>Mitos que atrapalham</h2>
+  <details><summary>“Torniquete faz perder o braço/perna”</summary><p>Esse é o mito mais perigoso. Torniquete bem aplicado por poucas horas raramente causa perda do membro — e salva a vida. Quem morre de hemorragia não tem segunda chance.</p></details>
+  <details><summary>“Preciso afrouxar de vez em quando para o sangue circular”</summary><p>Não. Afrouxar faz o sangramento voltar e pode matar. Uma vez colocado e funcionando, o torniquete fica até a equipe de saúde avaliar.</p></details>
+  <details><summary>“Tem um objeto encravado. Tiro?”</summary><p>Não retire. O objeto pode estar tampando o sangramento. Pressione ao redor dele, estabilize-o com panos e espere o resgate.</p></details>
+  <details><summary>“Não tenho torniquete. Posso improvisar?”</summary><p>Um torniquete de fábrica é o ideal. Na falta, uma faixa larga e resistente (cinto largo, tira de tecido) apertada com um bastão pode ajudar — nunca use fio, corda fina ou arame, que cortam a pele. Continue a pressão direta enquanto isso.</p></details>
+  <details><summary>“A vítima perdeu um braço/perna. E agora?”</summary><p>Torniquete acima do local, bem apertado, e pressão se ainda sangrar. Ligue 192. Se possível, guarde a parte amputada em saco plástico limpo, sem contato direto com gelo, e entregue ao resgate.</p></details>
+  <details><summary>“E se eu fizer errado?”</summary><p>Fazer algo é quase sempre melhor que não fazer nada diante de sangramento grave. Ligue 192: o operador orienta você em tempo real.</p></details>
+</section>
+
+<section class="card" id="quiz-card">
+  <span class="tag">Teste você</span>
+  <h2>Quiz rápido</h2>
+  <div class="progress"><div id="quiz-bar"></div></div>
+  <div id="quiz-body"></div>
+</section>
+
+</main>
+
+<!-- ================= OPERACIONAL ================= -->
+<main id="view-operacional" class="view">
+
+<section class="card">
+  <span class="tag">Consulta rápida</span>
+  <h2>🚨 Fluxo ABC guiado</h2>
+  <p>Toque em cada passo conforme for fazendo. Em emergência real, ligue 192 primeiro ou peça para alguém ligar.</p>
+  <div class="progress"><div id="flow-bar"></div></div>
+
+  <div class="flow-step active" data-flow="0">
+    <p class="flow-big">0. O local é seguro?</p>
+    <p>Trânsito, fogo, violência, fios caídos? Se não for seguro, afaste-se e ligue 192 de um lugar seguro.</p>
+    <div class="flow-actions"><button type="button" class="btn primary" data-flow-next>É seguro, continuar</button></div>
+  </div>
+  <div class="flow-step" data-flow="1">
+    <p class="flow-big">A. Alertar — ligue 192</p>
+    <p>Diga onde você está e o que aconteceu. Viva-voz se estiver sozinho.</p>
+    <div class="flow-actions"><a class="btn danger" href="tel:192" style="text-align:center;text-decoration:none">Ligar 192</a><button type="button" class="btn primary" data-flow-next>Já liguei</button></div>
+  </div>
+  <div class="flow-step" data-flow="2">
+    <p class="flow-big">B. Ache o sangramento</p>
+    <p>Jorrando, sem parar ou formando poça = grave. Pode haver mais de um local. Exponha a área se a roupa esconder.</p>
+    <div class="flow-actions"><button type="button" class="btn primary" data-flow-next>Achei o local</button></div>
+  </div>
+  <div class="flow-step" data-flow="3">
+    <p class="flow-big">C. Comprima forte, agora</p>
+    <p>Gaze ou pano direto no local, duas mãos, peso do corpo. Não solte para olhar. Inicie o temporizador abaixo.</p>
+    <div class="flow-actions"><button type="button" class="btn primary" data-flow-next>Estou comprimindo</button></div>
+  </div>
+  <div class="flow-step" data-flow="4">
+    <p class="flow-big">Parou de sangrar?</p>
+    <p>Se for braço/perna e não parar: torniquete 5–7 cm acima da ferida, apertar até parar, anotar o horário. Se for axila, virilha ou pescoço: preencha a ferida e pressione.</p>
+    <div class="flow-actions"><button type="button" class="btn primary" data-flow-next>Controlado / torniquete aplicado</button></div>
+  </div>
+  <div class="flow-step" data-flow="5">
+    <p class="flow-big">✅ Mantenha até a ajuda chegar</p>
+    <p>Não solte a pressão, não retire preenchimento nem torniquete. Informe à equipe: o que fez e o horário do torniquete, se aplicou.</p>
+    <div class="flow-actions"><button type="button" class="btn" id="flow-reset">Recomeçar fluxo</button></div>
+  </div>
+</section>
+
+<section class="card searchable" data-keywords="local braco perna axila virilha pescoco tronco cartao rapido">
+  <span class="tag">Cartões rápidos</span>
+  <h2>Onde está sangrando?</h2>
+  <button type="button" class="local-btn" data-local="membro">🦵 Braço ou perna</button>
+  <button type="button" class="local-btn" data-local="juncao">⚠️ Axila, virilha ou pescoço</button>
+  <button type="button" class="local-btn" data-local="tronco">🫁 Tronco (peito/barriga)</button>
+  <div id="local-result" class="callout warn" style="display:none"></div>
+</section>
+
+<section class="card">
+  <span class="tag">Temporizador</span>
+  <h2>⏱️ Tempo de compressão</h2>
+  <p class="timer-label">Inicie ao começar a apertar. Não solte para olhar.</p>
+  <div class="timer-display" id="timer">00:00</div>
+  <div class="flow-actions">
+    <button type="button" class="btn primary" id="timer-start">Iniciar</button>
+    <button type="button" class="btn" id="timer-pause">Pausar</button>
+    <button type="button" class="btn" id="timer-reset">Zerar</button>
+  </div>
+</section>
+
+<section class="card">
+  <span class="tag">Torniquete</span>
+  <h2>🕐 Horário do torniquete</h2>
+  <p>Ao aplicar, registre o horário e informe à equipe de resgate. Nunca afrouxe nem retire.</p>
+  <div class="tq-time" id="tq-display">Nenhum horário registrado</div>
+  <div class="flow-actions">
+    <button type="button" class="btn danger" id="tq-register">Registrar horário agora</button>
+    <button type="button" class="btn" id="tq-clear">Apagar</button>
+  </div>
+</section>
+
+<section class="card">
+  <span class="tag">Checklist</span>
+  <h2>✔️ Checklist do atendimento</h2>
+  <div id="checklist"></div>
+  <div class="flow-actions"><button type="button" class="btn" id="check-reset">Limpar checklist</button></div>
+</section>
+
+</main>
+
+<section class="card searchable" data-keywords="autor contato instrutor almeida fonte referencia educacional aviso">
+  <span class="tag">Autor e fonte</span>
+  <h2>Sobre este guia</h2>
+  <p><strong>Instrutor Almeida</strong> — Instagram <a href="https://www.instagram.com/almeida_instrutoraph/" target="_blank" rel="noopener">@almeida_instrutoraph</a> &bull; <a href="mailto:almeidaenfop@gmail.com">almeidaenfop@gmail.com</a></p>
+  <p>Conteúdo adaptado para português simples a partir de material educacional Stop the Bleed (versão 2.0), usado como referência. Este guia é educacional, não é um curso oficial e <strong>não substitui treinamento prático nem a orientação dos serviços de emergência</strong>. Em emergência, ligue <strong>192</strong>.</p>
+  <div class="flow-actions no-print"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimir / salvar em PDF</button></div>
+</section>
+
+<footer>Stop the Bleed para Leigos — Instrutor Almeida &bull; Alertar &bull; Sangramento &bull; Comprimir</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Splash: sem entrada automática */
+var splash=document.getElementById('splash');
+document.getElementById('splash-btn').addEventListener('click',function(){
+  splash.classList.add('hide');
+  setTimeout(function(){ if(splash.parentNode) splash.parentNode.removeChild(splash); },400);
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&splash.parentNode) document.getElementById('splash-btn').click(); });
+
+/* Abas */
+var tabs=document.querySelectorAll('.tab-btn');
+tabs.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    tabs.forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* Busca */
+var search=document.getElementById('search'),msg=document.getElementById('search-msg');
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function doSearch(){
+  var q=norm(search.value.trim()),found=0;
+  document.querySelectorAll('.searchable').forEach(function(card){
+    var hay=norm(card.textContent+' '+(card.dataset.keywords||''));
+    var show=!q||hay.indexOf(q)>-1;
+    card.classList.toggle('hidden-by-search',!show);
+    if(show&&q)found++;
+  });
+  if(q){msg.style.display='block';msg.textContent=found?found+' seção(ões) encontrada(s) para “'+search.value.trim()+'”.':'Nada encontrado para “'+search.value.trim()+'”. Tente: torniquete, pressão, criança.';}
+  else msg.style.display='none';
+}
+search.addEventListener('input',doSearch);
+document.getElementById('search-clear').addEventListener('click',function(){search.value='';doSearch();search.focus();});
+
+/* Quiz */
+var QUIZ=[
+ {q:'Qual é a primeira letra do ABC do sangramento?',opts:['A de Alertar — ligar 192','A de Apertar o torniquete','A de Avaliar a pressão arterial'],ok:0,why:'A é Alertar: ligue 192 e diga onde você está. Depois ache o Sangramento e Comprima.'},
+ {q:'Qual sinal indica sangramento grave?',opts:['Um arranhão que já parou','Sangue jorrando ou formando poça no chão','Uma mancha pequena na roupa'],ok:1,why:'Jorrar, sair sem parar ou formar poça são sinais de hemorragia que põe a vida em risco.'},
+ {q:'Ao fazer pressão direta, você deve...',opts:['Soltar a cada minuto para ver se parou','Apertar forte e não soltar para olhar','Apertar de leve para não doer'],ok:1,why:'Soltar desfaz o coágulo. Pressão forte e contínua, até a ajuda chegar.'},
+ {q:'Onde vai o torniquete?',opts:['Sobre o joelho ou cotovelo','Direto sobre a ferida','5 a 7 cm acima da ferida, nunca sobre a articulação'],ok:2,why:'Acima da ferida, fora da articulação, apertado até o sangramento parar.'},
+ {q:'O torniquete parou o sangramento, mas a vítima reclama de muita dor. Você...',opts:['Afrouxa um pouco','Retira e volta para a pressão','Mantém apertado e anota o horário'],ok:2,why:'Torniquete dói mesmo. Afrouxar faz o sangramento voltar. Anote o horário e avise o resgate.'},
+ {q:'Sangramento grave na virilha: o que funciona?',opts:['Torniquete na cintura','Preencher a ferida com gaze/pano e pressionar forte','Só esperar a ambulância'],ok:1,why:'Axila, virilha e pescoço não aceitam torniquete: é preenchimento + pressão forte.'},
+ {q:'Tem um objeto encravado na ferida. Você...',opts:['Retira o objeto rápido','Não retira; pressiona ao redor e estabiliza','Empurra o objeto para dentro'],ok:1,why:'O objeto pode estar tampando o sangramento. Quem retira é a equipe de saúde.'},
+ {q:'Em um bebê com sangramento grave na perna...',opts:['Nada pode ser feito','Pressão direta forte resolve praticamente todos os casos','Use um fio bem apertado'],ok:1,why:'Se o torniquete for grande demais para o bebê, pressão direta forte é a resposta. Ligue 192.'}
+];
+var qi=0,score=0,quizBody=document.getElementById('quiz-body'),quizBar=document.getElementById('quiz-bar');
+function renderQuiz(){
+  quizBar.style.width=(qi/QUIZ.length*100)+'%';
+  if(qi>=QUIZ.length){
+    quizBody.innerHTML='<p class="quiz-q">Resultado: '+score+' de '+QUIZ.length+'</p><p>'+(score===QUIZ.length?'Perfeito! Você guardou o ABC.':score>=6?'Muito bem! Revise os pontos que errou e refaça.':'Bom começo. Releia as seções acima e tente de novo.')+'</p><div class="flow-actions"><button type="button" class="btn primary" id="quiz-restart">Refazer quiz</button></div>';
+    document.getElementById('quiz-restart').addEventListener('click',function(){qi=0;score=0;renderQuiz();});
+    return;
+  }
+  var item=QUIZ[qi],html='<p class="quiz-q">Pergunta '+(qi+1)+' de '+QUIZ.length+': '+item.q+'</p>';
+  item.opts.forEach(function(o,i){html+='<button type="button" class="quiz-opt" data-i="'+i+'">'+o+'</button>';});
+  html+='<div class="quiz-feedback" id="quiz-fb"></div>';
+  quizBody.innerHTML=html;
+  quizBody.querySelectorAll('.quiz-opt').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var chosen=parseInt(btn.dataset.i,10),right=chosen===item.ok;
+      quizBody.querySelectorAll('.quiz-opt').forEach(function(b){
+        b.disabled=true;
+        if(parseInt(b.dataset.i,10)===item.ok)b.classList.add('correct');
+        else if(b===btn)b.classList.add('wrong');
+      });
+      if(right)score++;
+      var fb=document.getElementById('quiz-fb');
+      fb.className='quiz-feedback show '+(right?'ok':'no');
+      fb.innerHTML='<strong>'+(right?'✅ Certo!':'❌ Não foi dessa vez.')+'</strong> '+item.why+'<div class="flow-actions"><button type="button" class="btn primary" id="quiz-next">'+(qi===QUIZ.length-1?'Ver resultado':'Próxima pergunta')+'</button></div>';
+      document.getElementById('quiz-next').addEventListener('click',function(){qi++;renderQuiz();});
+    });
+  });
+}
+renderQuiz();
+
+/* Fluxo guiado */
+var flowSteps=document.querySelectorAll('.flow-step'),flowBar=document.getElementById('flow-bar'),flowIdx=0;
+function renderFlow(){
+  flowSteps.forEach(function(s,i){s.classList.toggle('active',i===flowIdx);});
+  flowBar.style.width=(flowIdx/(flowSteps.length-1)*100)+'%';
+}
+document.querySelectorAll('[data-flow-next]').forEach(function(b){
+  b.addEventListener('click',function(){ if(flowIdx<flowSteps.length-1)flowIdx++; renderFlow(); });
+});
+document.getElementById('flow-reset').addEventListener('click',function(){flowIdx=0;renderFlow();});
+renderFlow();
+
+/* Cartões por local */
+var LOCAIS={
+ membro:'<strong>Braço ou perna:</strong> pressão direta forte. Não parou ou não consegue manter a pressão? Torniquete 5–7 cm acima da ferida, apertar até parar, anotar o horário e nunca afrouxar. Ferida profunda: preencha e pressione.',
+ juncao:'<strong>Axila, virilha ou pescoço:</strong> torniquete não funciona aqui. Preencha a ferida bem fundo com gaze ou pano limpo e pressione forte por cima, sem soltar, até a ajuda chegar.',
+ tronco:'<strong>Tronco:</strong> pressão direta forte sobre o local do sangramento. Não retire objeto encravado. Ligue 192 e mantenha a pressão até a equipe assumir.'
+};
+var localResult=document.getElementById('local-result');
+document.querySelectorAll('.local-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.local-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    localResult.innerHTML=LOCAIS[btn.dataset.local];
+    localResult.style.display='block';
+  });
+});
+
+/* Temporizador de compressão */
+var tSec=0,tInt=null,tDisp=document.getElementById('timer');
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;}
+function tRender(){tDisp.textContent=fmt(tSec);}
+document.getElementById('timer-start').addEventListener('click',function(){
+  if(tInt)return;
+  tInt=setInterval(function(){tSec++;tRender();},1000);
+});
+document.getElementById('timer-pause').addEventListener('click',function(){clearInterval(tInt);tInt=null;});
+document.getElementById('timer-reset').addEventListener('click',function(){clearInterval(tInt);tInt=null;tSec=0;tRender();});
+tRender();
+
+/* Horário do torniquete (persistente) */
+var tqDisp=document.getElementById('tq-display');
+function tqShow(v){
+  tqDisp.textContent=v?('Torniquete aplicado às '+v):'Nenhum horário registrado';
+}
+try{tqShow(localStorage.getItem('stb-tq-time'));}catch(e){}
+document.getElementById('tq-register').addEventListener('click',function(){
+  var now=new Date(),v=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' de '+now.toLocaleDateString('pt-BR');
+  try{localStorage.setItem('stb-tq-time',v);}catch(e){}
+  tqShow(v);
+});
+document.getElementById('tq-clear').addEventListener('click',function(){
+  try{localStorage.removeItem('stb-tq-time');}catch(e){}
+  tqShow(null);
+});
+
+/* Checklist */
+var CHECKS=['Local seguro para ajudar','Liguei 192 (ou pedi para ligarem)','Encontrei de onde o sangue sai','Pressão forte aplicada, sem soltar','Preenchimento feito (se ferida profunda/axila/virilha)','Torniquete aplicado e horário anotado (se braço/perna)','Mantendo até a equipe de resgate assumir'];
+var checkWrap=document.getElementById('checklist');
+CHECKS.forEach(function(text,i){
+  var label=document.createElement('label');
+  label.className='check-item';
+  label.innerHTML='<input type="checkbox" data-check="'+i+'"><span>'+text+'</span>';
+  checkWrap.appendChild(label);
+});
+checkWrap.addEventListener('change',function(e){
+  if(e.target.matches('input[type=checkbox]'))e.target.closest('.check-item').classList.toggle('done',e.target.checked);
+});
+document.getElementById('check-reset').addEventListener('click',function(){
+  checkWrap.querySelectorAll('input').forEach(function(c){c.checked=false;c.closest('.check-item').classList.remove('done');});
+});
+
+/* Offline */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(function(){
+    document.getElementById('offline-txt').textContent='Pronto para uso offline após o primeiro acesso. Adicione à tela inicial como aplicativo.';
+  }).catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
