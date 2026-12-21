@@ -1,5 +1,5 @@
-/* Stop the Bleed para Leigos — offline simples (cache-first) */
-const CACHE_NAME = 'guia-stop-the-bleed-v3';
+/* Stop the Bleed para o Público Geral — offline simples (cache-first) */
+const CACHE_NAME = 'guia-stop-the-bleed-v4';
 const ASSETS = [
   './',
   './index.html',
