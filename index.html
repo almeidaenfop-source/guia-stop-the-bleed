@@ -547,7 +547,7 @@ document.getElementById('check-reset').addEventListener('click',function(){
 /* Offline */
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(function(){
-    document.getElementById('offline-txt').textContent='Pronto para uso offline após o primeiro acesso. Adicione à tela inicial como aplicativo.';
+    
   }).catch(function(){});
 }
 })();
