@@ -112,6 +112,12 @@ footer{color:var(--muted);font-size:.9rem;text-align:center;padding:10px}
 footer a{color:var(--gold)}
 .hidden-by-search{display:none!important}
 @media print{.splash,.tabs,.searchbar,.flow-actions,.no-print{display:none!important}.view{display:block!important}body{background:#fff;color:#000}.card,header{box-shadow:none;border-color:#999;background:#fff}.card h2,.card h3,header h1{color:#000}}
+
+/* Abertura padrão 22/12: busca em destaque, acesso rápido discreto */
+.searchbar input{font-size:1.05rem;padding:16px 14px;border-width:2px}
+.quick-access{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}
+.quick-access a{color:var(--gold);border:1px solid var(--border2);border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:750;text-decoration:none}
+.audiobook-item{border-top:1px solid var(--border);padding-top:6px;margin-top:10px}
 </style>
 <style>.stb-audio{margin:14px 0}.stb-audio button{min-height:56px;width:100%;font-size:1.1rem;font-weight:800;border-radius:14px;border:0;background:#f5c542;color:#111;padding:14px;cursor:pointer}.stb-audio audio{width:100%;margin-top:10px}.stb-audio .stb-rate{width:auto;min-height:48px;margin-top:8px;padding:10px 18px}</style></head>
 <body>
@@ -134,23 +140,25 @@ footer a{color:var(--gold)}
   </div>
 </header>
 
-<nav class="tabs" aria-label="Modos do guia">
-  <button type="button" class="tab-btn active" data-view="educacional">📚 Educacional</button>
-  <button type="button" class="tab-btn" data-view="operacional">🚨 Operacional</button>
-</nav>
-
 <div class="searchbar">
   <input type="text" id="search" placeholder="Buscar: torniquete, criança, pressão, axila..." aria-label="Buscar no guia">
   <button type="button" id="search-clear">Limpar</button>
 </div>
 <p id="search-msg"></p>
+<nav class="tabs" aria-label="Modos do guia">
+  <button type="button" class="tab-btn active" data-view="educacional">📚 Educacional</button>
+  <button type="button" class="tab-btn" data-view="operacional">🚨 Operacional</button>
+</nav>
+<nav class="quick-access" aria-label="Acesso rápido">
+  <a href="#audiobook-stop">🎧 Ouvir / Audiobook</a>
+</nav>
 
 <!-- ================= EDUCACIONAL ================= -->
 <main id="view-educacional" class="view active">
 
 <section class="card searchable" data-keywords="hemorragia sangramento mata morte evitavel trauma tempo">
   <span class="tag">Por que aprender</span>
-  <h2>Sangramento grave não espera</h2><div class="stb-audio"><button type="button" onclick="stbPlay(1)">▶ Ouvir este capítulo</button><audio id="stbAudio1" controls preload="none" src="audio/cap01.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(1)">Velocidade: 1×</button></div>
+  <h2>Sangramento grave não espera</h2>
   <p>A hemorragia é a principal causa de morte evitável depois de um trauma. Uma pessoa pode perder sangue suficiente para morrer em poucos minutos — muitas vezes antes de a ambulância chegar.</p>
   <p>A boa notícia: <strong>qualquer pessoa pode ajudar</strong>, mesmo sem formação em saúde. Você só precisa guardar três letras:</p>
   <div class="abc">
@@ -163,7 +171,7 @@ footer a{color:var(--gold)}
 
 <section class="card searchable" data-keywords="seguranca pessoal cena perigo luvas sangue protecao">
   <span class="tag">Antes de tudo</span>
-  <h2>Sua segurança é a primeira prioridade</h2><div class="stb-audio"><button type="button" onclick="stbPlay(2)">▶ Ouvir este capítulo</button><audio id="stbAudio2" controls preload="none" src="audio/cap02.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(2)">Velocidade: 1×</button></div>
+  <h2>Sua segurança é a primeira prioridade</h2>
   <p>Se você se machucar, não poderá ajudar ninguém. Só ajude quando for seguro.</p>
   <ul>
     <li>Observe o local: trânsito, fogo, fios, violência, estruturas caindo.</li>
@@ -175,7 +183,7 @@ footer a{color:var(--gold)}
 
 <section class="card searchable" data-keywords="abc alertar 192 ligacao localizacao operador">
   <span class="tag">Passo A</span>
-  <h2>A — Alertar</h2><div class="stb-audio"><button type="button" onclick="stbPlay(3)">▶ Ouvir este capítulo</button><audio id="stbAudio3" controls preload="none" src="audio/cap03.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(3)">Velocidade: 1×</button></div>
+  <h2>A — Alertar</h2>
   <ol class="steps">
     <li>Ligue <strong>192</strong> (SAMU) ou peça para alguém ligar enquanto você ajuda.</li>
     <li>Diga <strong>onde você está</strong>: rua, número, ponto de referência.</li>
@@ -188,7 +196,7 @@ footer a{color:var(--gold)}
 
 <section class="card searchable" data-keywords="reconhecer sangramento grave jorrando poca roupa escondido multiplos">
   <span class="tag">Passo B</span>
-  <h2>B — Encontrar o sangramento</h2><div class="stb-audio"><button type="button" onclick="stbPlay(4)">▶ Ouvir este capítulo</button><audio id="stbAudio4" controls preload="none" src="audio/cap04.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(4)">Velocidade: 1×</button></div>
+  <h2>B — Encontrar o sangramento</h2>
   <p>Procure a fonte do sangue. Sinais de sangramento grave, que põe a vida em risco:</p>
   <ul>
     <li>Sangue <strong>jorrando</strong> ou saindo em jatos;</li>
@@ -213,7 +221,7 @@ footer a{color:var(--gold)}
 
 <section class="card searchable" data-keywords="pressao direta comprimir pano gaze maos nao soltar">
   <span class="tag">Passo C</span>
-  <h2>C — Comprimir: pressão direta</h2><div class="stb-audio"><button type="button" onclick="stbPlay(5)">▶ Ouvir este capítulo</button><audio id="stbAudio5" controls preload="none" src="audio/cap05.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(5)">Velocidade: 1×</button></div>
+  <h2>C — Comprimir: pressão direta</h2>
   <ol class="steps">
     <li>Coloque gaze ou um pano limpo <strong>direto sobre o local</strong> do sangramento.</li>
     <li>Aperte <strong>forte, com as duas mãos</strong>, usando o peso do corpo.</li>
@@ -227,7 +235,7 @@ footer a{color:var(--gold)}
 
 <section class="card searchable" data-keywords="preenchimento empaquetamento ferida profunda gaze axila virilha pescoco juncao">
   <span class="tag">Passo C</span>
-  <h2>C — Comprimir: preenchimento da ferida</h2><div class="stb-audio"><button type="button" onclick="stbPlay(6)">▶ Ouvir este capítulo</button><audio id="stbAudio6" controls preload="none" src="audio/cap06.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(6)">Velocidade: 1×</button></div>
+  <h2>C — Comprimir: preenchimento da ferida</h2>
   <p>Em ferida grande e profunda, apertar só por cima não basta: o sangue continua saindo por dentro. É preciso <strong>preencher</strong> a ferida.</p>
   <figure class="edu-fig"><img src="img/preenchimento-certo-errado.webp" alt="Esquema comparando preenchimento correto e incorreto de ferida profunda" loading="lazy" decoding="async"><figcaption><strong>Observe:</strong> em cima, o certo — empurrar a gaze fundo, até a fonte do sangramento. Embaixo, o errado — só cobrir por cima não para o sangue por dentro.<span class="credit">Imagem do material educacional Stop the Bleed v2.0, adaptada para este guia.</span></figcaption></figure>
   <ol class="steps">
@@ -241,11 +249,11 @@ footer a{color:var(--gold)}
 
 <section class="card searchable" data-keywords="torniquete garrote braco perna apertar horario nao retirar segundo dor roupa">
   <span class="tag">Passo C</span>
-  <h2>C — Comprimir: torniquete</h2><div class="stb-audio"><button type="button" onclick="stbPlay(7)">▶ Ouvir este capítulo</button><audio id="stbAudio7" controls preload="none" src="audio/cap07.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(7)">Velocidade: 1×</button></div>
+  <h2>C — Comprimir: torniquete</h2>
   <p>Para sangramento grave em <strong>braço ou perna</strong> que não para com pressão, ou quando você não consegue manter a pressão.</p>
   <figure class="edu-fig"><img src="img/torniquete-modelo.webp" alt="Torniquete de fábrica com faixa, fivela e bastão de aperto" loading="lazy" decoding="async"><figcaption><strong>Observe:</strong> reconheça as partes — faixa larga, fivela e bastão de giro. É esse bastão que você gira até o sangramento parar; a faixa cinza é onde se anota o horário.<span class="credit">Imagem do material educacional Stop the Bleed v2.0, adaptada para este guia.</span></figcaption></figure>
   <ol class="steps">
-    <li>Coloque o torniquete <strong>5 a 7 cm acima da ferida</strong> (mais ou menos um palmo curto).</li>
+    <li>Coloque o torniquete <strong>5 a 8 cm acima da ferida</strong> (mais ou menos um palmo curto).</li>
     <li><strong>Nunca sobre o cotovelo ou o joelho.</strong> Se a ferida for perto da articulação, coloque acima dela.</li>
     <li>Pode colocar <strong>sobre a roupa</strong> e pode aplicar em você mesmo.</li>
     <li>Aperte/gire até o <strong>sangramento parar</strong>. Torniquete frouxo não funciona e pode piorar.</li>
@@ -259,14 +267,14 @@ footer a{color:var(--gold)}
 <h3 style="margin:0 0 10px;color:#991b1b">⚠️ Observação importante: por que o torniquete vai em lugares diferentes?</h3>
 <p><strong>Não é contradição — é o cenário que muda a doutrina.</strong> O torniquete é o mesmo; o que muda é o risco ao redor e a possibilidade de enxergar a ferida.</p>
 <p><strong>No APH de combate / TCCC — “alto e apertado” (<em>high and tight</em>):</strong> sob fogo ou ameaça direta, não há tempo nem segurança para expor o membro, procurar todas as feridas ou medir distância. Coloca-se o torniquete <strong>o mais alto possível no braço ou na perna (na raiz do membro), sobre o uniforme, e aperta-se até parar o sangramento</strong>. A prioridade é não morrer de hemorragia nos próximos minutos. Depois, já em cobertura e na fase de cuidados táticos em campo, a equipe <strong>reavalia</strong>: expõe a ferida, confirma se o torniquete é mesmo necessário e, quando indicado e seguro, reposiciona/converte conforme o protocolo.</p>
-<p><strong>No Stop the Bleed — 2 a 3 polegadas acima da ferida:</strong> no ambiente civil e seguro, dá para ver onde está o sangramento. Coloca-se o torniquete <strong>2 a 3 polegadas (cerca de 5 a 7 cm) acima da ferida, nunca sobre cotovelo ou joelho</strong>. Assim preserva-se mais tecido saudável do membro, sem perder eficácia.</p>
-<p><strong>Resumo para não confundir:</strong> sob fogo, sem poder avaliar = <strong>alto e apertado</strong>. Ambiente seguro, ferida visível = <strong>5 a 7 cm acima da ferida</strong>. Nos dois casos: aperte até o sangramento parar, anote o horário e <strong>nunca afrouxe nem retire</strong> por conta própria — isso é decisão da equipe de saúde, no momento certo.</p>
+<p><strong>No Stop the Bleed — 2 a 3 polegadas acima da ferida:</strong> no ambiente civil e seguro, dá para ver onde está o sangramento. Coloca-se o torniquete <strong>2 a 3 polegadas (cerca de 5 a 8 cm) acima da ferida, nunca sobre cotovelo ou joelho</strong>. Assim preserva-se mais tecido saudável do membro, sem perder eficácia.</p>
+<p><strong>Resumo para não confundir:</strong> sob fogo, sem poder avaliar = <strong>alto e apertado</strong>. Ambiente seguro, ferida visível = <strong>5 a 8 cm acima da ferida</strong>. Nos dois casos: aperte até o sangramento parar, anote o horário e <strong>nunca afrouxe nem retire</strong> por conta própria — isso é decisão da equipe de saúde, no momento certo.</p>
 </aside>
 </section>
 
 <section class="card searchable" data-keywords="criancas bebe infantil torniquete pressao">
   <span class="tag">Crianças</span>
-  <h2>E em crianças?</h2><div class="stb-audio"><button type="button" onclick="stbPlay(8)">▶ Ouvir este capítulo</button><audio id="stbAudio8" controls preload="none" src="audio/cap08.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(8)">Velocidade: 1×</button></div>
+  <h2>E em crianças?</h2>
   <ul>
     <li>Na maioria das crianças, o <strong>mesmo torniquete de adulto</strong> pode ser usado em braço ou perna.</li>
     <li>Em bebês e crianças muito pequenas, se o torniquete for grande demais, a <strong>pressão direta forte</strong> resolve praticamente todos os casos.</li>
@@ -277,7 +285,7 @@ footer a{color:var(--gold)}
 
 <section class="card searchable" data-keywords="mitos faq perguntas objeto encravado improvisado amputacao dor afrouxar">
   <span class="tag">Mitos e perguntas</span>
-  <h2>Mitos que atrapalham</h2><div class="stb-audio"><button type="button" onclick="stbPlay(9)">▶ Ouvir este capítulo</button><audio id="stbAudio9" controls preload="none" src="audio/cap09.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(9)">Velocidade: 1×</button></div>
+  <h2>Mitos que atrapalham</h2>
   <details><summary>“Torniquete faz perder o braço/perna”</summary><p>Esse é o mito mais perigoso. Torniquete bem aplicado por poucas horas raramente causa perda do membro — e salva a vida. Quem morre de hemorragia não tem segunda chance.</p></details>
   <details><summary>“Preciso afrouxar de vez em quando para o sangue circular”</summary><p>Não. Afrouxar faz o sangramento voltar e pode matar. Uma vez colocado e funcionando, o torniquete fica até a equipe de saúde avaliar.</p></details>
   <details><summary>“Tem um objeto encravado. Tiro?”</summary><p>Não retire. O objeto pode estar tampando o sangramento. Pressione ao redor dele, estabilize-o com panos e espere o resgate.</p></details>
@@ -326,7 +334,7 @@ footer a{color:var(--gold)}
   </div>
   <div class="flow-step" data-flow="4">
     <p class="flow-big">Parou de sangrar?</p>
-    <p>Se for braço/perna e não parar: torniquete 5–7 cm acima da ferida, apertar até parar, anotar o horário. Se for axila, virilha ou pescoço: preencha a ferida e pressione.</p>
+    <p>Se for braço/perna e não parar: torniquete 5–8 cm acima da ferida, apertar até parar, anotar o horário. Se for axila, virilha ou pescoço: preencha a ferida e pressione.</p>
     <div class="flow-actions"><button type="button" class="btn primary" data-flow-next>Controlado / torniquete aplicado</button></div>
   </div>
   <div class="flow-step" data-flow="5">
@@ -376,6 +384,22 @@ footer a{color:var(--gold)}
 </section>
 
 </main>
+
+<!-- AUDIOBOOK: seção própria, fora da abertura (padrão 22/12/2026) -->
+<section class="card" id="audiobook-stop" aria-label="Ouvir / Audiobook">
+  <span class="tag">Ouvir / Audiobook</span>
+  <h2>🎧 Audiobook — ouça por capítulo</h2>
+  <p>Todos os capítulos em áudio, reunidos aqui. Toque em <strong>▶ Ouvir este capítulo</strong>; ao terminar, o próximo capítulo começa em seguida.</p>
+  <div class="audiobook-item"><h3>Capítulo 1 • Sangramento grave não espera</h3><div class="stb-audio"><button type="button" onclick="stbPlay(1)">▶ Ouvir este capítulo</button><audio id="stbAudio1" controls preload="none" src="audio/cap01.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(1)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 2 • Sua segurança é a primeira prioridade</h3><div class="stb-audio"><button type="button" onclick="stbPlay(2)">▶ Ouvir este capítulo</button><audio id="stbAudio2" controls preload="none" src="audio/cap02.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(2)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 3 • A — Alertar</h3><div class="stb-audio"><button type="button" onclick="stbPlay(3)">▶ Ouvir este capítulo</button><audio id="stbAudio3" controls preload="none" src="audio/cap03.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(3)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 4 • B — Encontrar o sangramento</h3><div class="stb-audio"><button type="button" onclick="stbPlay(4)">▶ Ouvir este capítulo</button><audio id="stbAudio4" controls preload="none" src="audio/cap04.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(4)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 5 • C — Comprimir: pressão direta</h3><div class="stb-audio"><button type="button" onclick="stbPlay(5)">▶ Ouvir este capítulo</button><audio id="stbAudio5" controls preload="none" src="audio/cap05.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(5)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 6 • C — Comprimir: preenchimento da ferida</h3><div class="stb-audio"><button type="button" onclick="stbPlay(6)">▶ Ouvir este capítulo</button><audio id="stbAudio6" controls preload="none" src="audio/cap06.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(6)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 7 • C — Comprimir: torniquete</h3><div class="stb-audio"><button type="button" onclick="stbPlay(7)">▶ Ouvir este capítulo</button><audio id="stbAudio7" controls preload="none" src="audio/cap07.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(7)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 8 • E em crianças?</h3><div class="stb-audio"><button type="button" onclick="stbPlay(8)">▶ Ouvir este capítulo</button><audio id="stbAudio8" controls preload="none" src="audio/cap08.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(8)">Velocidade: 1×</button></div></div>
+  <div class="audiobook-item"><h3>Capítulo 9 • Mitos que atrapalham</h3><div class="stb-audio"><button type="button" onclick="stbPlay(9)">▶ Ouvir este capítulo</button><audio id="stbAudio9" controls preload="none" src="audio/cap09.mp3"></audio><button type="button" class="stb-rate" onclick="stbRate(9)">Velocidade: 1×</button></div></div>
+</section>
 
 <section class="card searchable" data-keywords="autor contato instrutor almeida fonte referencia educacional aviso">
   <span class="tag">Autor e fonte</span>
@@ -433,7 +457,7 @@ var QUIZ=[
  {q:'Qual é a primeira letra do ABC do sangramento?',opts:['A de Alertar — ligar 192','A de Apertar o torniquete','A de Avaliar a pressão arterial'],ok:0,why:'A é Alertar: ligue 192 e diga onde você está. Depois ache o Sangramento e Comprima.'},
  {q:'Qual sinal indica sangramento grave?',opts:['Um arranhão que já parou','Sangue jorrando ou formando poça no chão','Uma mancha pequena na roupa'],ok:1,why:'Jorrar, sair sem parar ou formar poça são sinais de hemorragia que põe a vida em risco.'},
  {q:'Ao fazer pressão direta, você deve...',opts:['Soltar a cada minuto para ver se parou','Apertar forte e não soltar para olhar','Apertar de leve para não doer'],ok:1,why:'Soltar desfaz o coágulo. Pressão forte e contínua, até a ajuda chegar.'},
- {q:'Onde vai o torniquete?',opts:['Sobre o joelho ou cotovelo','Direto sobre a ferida','5 a 7 cm acima da ferida, nunca sobre a articulação'],ok:2,why:'Acima da ferida, fora da articulação, apertado até o sangramento parar.'},
+ {q:'Onde vai o torniquete?',opts:['Sobre o joelho ou cotovelo','Direto sobre a ferida','5 a 8 cm acima da ferida, nunca sobre a articulação'],ok:2,why:'Acima da ferida, fora da articulação, apertado até o sangramento parar.'},
  {q:'O torniquete parou o sangramento, mas a vítima reclama de muita dor. Você...',opts:['Afrouxa um pouco','Retira e volta para a pressão','Mantém apertado e anota o horário'],ok:2,why:'Torniquete dói mesmo. Afrouxar faz o sangramento voltar. Anote o horário e avise o resgate.'},
  {q:'Sangramento grave na virilha: o que funciona?',opts:['Torniquete na cintura','Preencher a ferida com gaze/pano e pressionar forte','Só esperar a ambulância'],ok:1,why:'Axila, virilha e pescoço não aceitam torniquete: é preenchimento + pressão forte.'},
  {q:'Tem um objeto encravado na ferida. Você...',opts:['Retira o objeto rápido','Não retira; pressiona ao redor e estabiliza','Empurra o objeto para dentro'],ok:1,why:'O objeto pode estar tampando o sangramento. Quem retira é a equipe de saúde.'},
@@ -483,7 +507,7 @@ renderFlow();
 
 /* Cartões por local */
 var LOCAIS={
- membro:'<strong>Braço ou perna:</strong> pressão direta forte. Não parou ou não consegue manter a pressão? Torniquete 5–7 cm acima da ferida, apertar até parar, anotar o horário e nunca afrouxar. Ferida profunda: preencha e pressione.',
+ membro:'<strong>Braço ou perna:</strong> pressão direta forte. Não parou ou não consegue manter a pressão? Torniquete 5–8 cm acima da ferida, apertar até parar, anotar o horário e nunca afrouxar. Ferida profunda: preencha e pressione.',
  juncao:'<strong>Axila, virilha ou pescoço:</strong> torniquete não funciona aqui. Preencha a ferida bem fundo com gaze ou pano limpo e pressione forte por cima, sem soltar, até a ajuda chegar.',
  tronco:'<strong>Tronco:</strong> pressão direta forte sobre o local do sangramento. Não retire objeto encravado. Ligue 192 e mantenha a pressão até a equipe assumir.'
 };
